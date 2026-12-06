@@ -1,23 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "શુભ વિવાહ · ચિ. શશાંક & ચિ. પ્રાચી" },
+      { name: "description", content: "ચિ. શશાંક અને ચિ. પ્રાચીના શુભ લગ્નનું આમંત્રણ · ૨ ફેબ્રુઆરી ૨૦૨૭" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+// The invitation is a standalone HTML file in public/invite; this route shows it full screen.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <iframe
+      src="/invite/index.html"
+      title="શુભ વિવાહ આમંત્રણ"
+      allow="autoplay; clipboard-write"
+      style={{ position: "fixed", inset: 0, width: "100%", height: "100%", border: 0 }}
+    />
   );
 }
